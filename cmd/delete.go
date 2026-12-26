@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/spf13/cobra"
 
@@ -12,7 +12,7 @@ func deleteRunner(cmd *cobra.Command, args []string) error {
 	flags := cmd.Flags()
 
 	if len(args) != 2 {
-		return fmt.Errorf("invalid args")
+		return errors.New("invalid args")
 	}
 
 	public, err := flags.GetBool("public")

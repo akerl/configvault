@@ -1,3 +1,4 @@
+// Package vault defines the S3 topology for configvault
 package vault
 
 import (
@@ -39,7 +40,10 @@ func lookupUser(given string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	resp, err := c.GetCallerIdentity(context.TODO(), &sts.GetCallerIdentityInput{})
+	resp, err := c.GetCallerIdentity(
+		context.TODO(),
+		&sts.GetCallerIdentityInput{},
+	)
 	if err != nil {
 		return "", err
 	}
@@ -87,6 +91,7 @@ func Write(p Path, data string) error {
 		return err
 	}
 
+	//revive:disable-next-line:add-constant
 	key := category[p.Public] + "/" + user + "/" + p.Key
 
 	uploader := manager.NewUploader(c)
@@ -121,6 +126,8 @@ func Delete(p Path) error {
 }
 
 // Search returns a list of users that match a Query
+//
+//revive:disable-next-line:cognitive-complexity
 func Search(q Query) ([]string, error) {
 	c, err := ah.GetS3Client()
 	if err != nil {
@@ -142,6 +149,7 @@ func Search(q Query) ([]string, error) {
 			return []string{}, err
 		}
 		for _, obj := range page.Contents {
+			//revive:disable-next-line:add-constant
 			parts := strings.SplitN(*obj.Key, "/", 3)
 			if parts[2] == q.Key {
 				users = append(users, parts[1])

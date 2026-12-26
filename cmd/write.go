@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"fmt"
+	"errors"
 	"io"
 	"os"
 
@@ -10,11 +10,13 @@ import (
 	"github.com/akerl/configvault/vault"
 )
 
+//revive:disable-next-line:cognitive-complexity
 func writeRunner(cmd *cobra.Command, args []string) error {
 	flags := cmd.Flags()
 
+	//revive:disable-next-line:add-constant
 	if len(args) != 2 && len(args) != 3 {
-		return fmt.Errorf("invalid args")
+		return errors.New("invalid args")
 	}
 
 	public, err := flags.GetBool("public")
@@ -28,12 +30,13 @@ func writeRunner(cmd *cobra.Command, args []string) error {
 	}
 
 	var data string
+	//revive:disable-next-line:add-constant
 	if len(args) == 3 {
 		data = args[2]
 	} else {
 		fi, _ := os.Stdin.Stat()
 		if (fi.Mode() & os.ModeCharDevice) != 0 {
-			return fmt.Errorf("no stdin provided")
+			return errors.New("no stdin provided")
 		}
 		b, err := io.ReadAll(os.Stdin)
 		if err != nil {

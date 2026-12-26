@@ -1,3 +1,4 @@
+// configvault handles S3-backed config storage for puppet
 package main
 
 import (

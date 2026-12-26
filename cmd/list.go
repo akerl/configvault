@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/spf13/cobra"
@@ -12,7 +13,7 @@ func listRunner(cmd *cobra.Command, args []string) error {
 	flags := cmd.Flags()
 
 	if len(args) != 2 {
-		return fmt.Errorf("invalid args")
+		return errors.New("invalid args")
 	}
 
 	private, err := flags.GetBool("private")
